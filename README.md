@@ -46,18 +46,30 @@ Add `https://snip.chat/mcp` directly to **Claude Desktop**, **Cursor**, **Windsu
 
 ### 2. Stdio Bridge (For Stdio-Only MCP Clients)
 
-Zero dependencies, Node.js >= 18:
+Requires Node.js >= 18 and npm. This installs the bridge from a pinned public GitHub revision. The first run downloads the package, and npm caches it for later runs.
 
 ```json
 {
   "mcpServers": {
     "snipchat": {
       "command": "npx",
-      "args": ["-y", "snipchat-mcp"]
+      "args": [
+        "--yes",
+        "--package=https://codeload.github.com/zyc945/snipchat-mcp/tar.gz/d0793837831c8102bd74911904bca114426937bb",
+        "snipchat-mcp"
+      ]
     }
   }
 }
 ```
+
+Test this same bridge in a terminal:
+
+```bash
+npx --yes --package=https://codeload.github.com/zyc945/snipchat-mcp/tar.gz/d0793837831c8102bd74911904bca114426937bb snipchat-mcp
+```
+
+The process waits for newline-delimited MCP JSON-RPC requests on standard input. A working installation answers `initialize` and `tools/list`; `create_chat_link` also works without an API key. Use the Remote MCP configuration above for clients that support Streamable HTTP.
 
 Optional environment variables:
 - `SNIPCHAT_API_KEY`: Personal API key (`sc_live_...`) for `render_chat_image`
