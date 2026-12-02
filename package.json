@@ -1,0 +1,52 @@
+{
+  "name": "snipchat-mcp",
+  "version": "1.0.0",
+  "description": "Remote MCP bridge, CLI, and Agent Skill for Snip.Chat — create authentic chat mockups across 19 messaging, social, workplace, and AI platforms.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://snip.chat/agents/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zyc945/snipchat-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zyc945/snipchat-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "snipchat-mcp": "./bin/snipchat-mcp.mjs",
+    "snipchat": "./cli/snipchat.mjs"
+  },
+  "files": [
+    "bin/",
+    "cli/",
+    "skills/",
+    "SKILL.md",
+    "server.json",
+    "glama.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "remote-mcp",
+    "agent-skills",
+    "claude",
+    "cursor",
+    "chat-screenshot",
+    "chat-mockup",
+    "whatsapp",
+    "imessage",
+    "wechat",
+    "slack",
+    "discord"
+  ],
+  "scripts": {
+    "start": "node ./bin/snipchat-mcp.mjs",
+    "cli": "node ./cli/snipchat.mjs"
+  }
+}
