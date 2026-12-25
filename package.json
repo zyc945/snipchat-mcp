@@ -1,6 +1,6 @@
 {
   "name": "snipchat-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Remote MCP bridge, CLI, and Agent Skill for Snip.Chat — create authentic chat mockups across 19 messaging, social, workplace, and AI platforms.",
   "type": "module",
   "license": "MIT",

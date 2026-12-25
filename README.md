@@ -55,7 +55,7 @@ Requires Node.js >= 18 and npm. This installs the bridge from a pinned public Gi
       "command": "npx",
       "args": [
         "--yes",
-        "--package=https://codeload.github.com/zyc945/snipchat-mcp/tar.gz/d0793837831c8102bd74911904bca114426937bb",
+        "--package=https://codeload.github.com/zyc945/snipchat-mcp/tar.gz/912160650a735d1c606f9cc7cf0b6858cab775b3",
         "snipchat-mcp"
       ]
     }
@@ -66,7 +66,7 @@ Requires Node.js >= 18 and npm. This installs the bridge from a pinned public Gi
 Test this same bridge in a terminal:
 
 ```bash
-npx --yes --package=https://codeload.github.com/zyc945/snipchat-mcp/tar.gz/d0793837831c8102bd74911904bca114426937bb snipchat-mcp
+npx --yes --package=https://codeload.github.com/zyc945/snipchat-mcp/tar.gz/912160650a735d1c606f9cc7cf0b6858cab775b3 snipchat-mcp
 ```
 
 The process waits for newline-delimited MCP JSON-RPC requests on standard input. A working installation answers `initialize` and `tools/list`; `create_chat_link` also works without an API key. Use the Remote MCP configuration above for clients that support Streamable HTTP.
