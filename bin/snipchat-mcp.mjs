@@ -30,7 +30,7 @@ async function handleLine(line) {
     return;
   }
 
-  const isNotification = request && typeof request === 'object' && !('id' in request);
+  const isNotification = Boolean(request && typeof request === 'object' && !Array.isArray(request) && !('id' in request));
   const headers = {
     'Content-Type': 'application/json',
     Accept: 'application/json, text/event-stream',
@@ -46,6 +46,7 @@ async function handleLine(line) {
     const response = await fetch(MCP_URL, {
       method: 'POST',
       headers,
+      signal: AbortSignal.timeout(90_000),
       body: JSON.stringify(request),
     });
 
@@ -80,7 +81,23 @@ async function handleLine(line) {
 
     try {
       const parsed = JSON.parse(bodyText);
-      writeMessage(parsed);
+      const isValidJsonRpc = parsed && typeof parsed === 'object'
+        && (Array.isArray(parsed) || parsed.jsonrpc === '2.0');
+      if (isValidJsonRpc) {
+        writeMessage(parsed);
+      } else {
+        const msg = parsed && typeof parsed === 'object' && typeof parsed.error === 'string'
+          ? parsed.error
+          : bodyText.slice(0, 300);
+        writeMessage({
+          jsonrpc: '2.0',
+          id: request.id ?? null,
+          error: {
+            code: -32603,
+            message: `Upstream HTTP ${response.status}: ${msg}`,
+          },
+        });
+      }
     } catch {
       writeMessage({
         jsonrpc: '2.0',

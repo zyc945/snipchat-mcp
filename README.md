@@ -29,7 +29,7 @@ Add `https://snip.chat/mcp` directly to **Claude Desktop**, **Cursor**, **Windsu
 }
 ```
 
-> `list_platforms` and `create_chat_link` work immediately with **no authentication**. Only `render_chat_image` (direct headless PNG output) requires an optional Bearer token (`sc_live_...`) created at [snip.chat](https://snip.chat/) → Account → **AI Agent & API**:
+> `list_platforms`, `list_templates`, `get_chat_draft`, `create_chat_link`, and `create_chat_video_link` work immediately with **no authentication**. `render_chat_image` (direct headless PNG output) **requires** a Bearer token (`sc_live_...`) created at [snip.chat](https://snip.chat/) → Account → **AI Agent & API**:
 
 ```json
 {
@@ -94,34 +94,42 @@ node cli/snipchat.mjs draft \
   --platform slack \
   --dark \
   --contact "Maya" \
-  --script $'Maya: Remote MCP is live at https://snip.chat/mcp\nMe: Just tested create_chat_link from Claude!'
+  --dialogue $'Maya: Remote MCP is live at https://snip.chat/mcp\nMe: Just tested create_chat_link from Claude!'
 
 # Mode 1 offline (zero network): stateless #agent= URL
-node cli/snipchat.mjs draft --inline --platform imessage --script $'Alex: Ready?\nMe: On my way!'
+node cli/snipchat.mjs draft --inline --platform imessage --dialogue $'Alex: Ready?\nMe: On my way!'
 
 # Mode 2 (requires SNIPCHAT_API_KEY): render PNG directly to disk
 SNIPCHAT_API_KEY=sc_live_... node cli/snipchat.mjs render \
   --platform whatsapp \
   --contact "Sarah" \
-  --script $'Sarah: Did the launch go live?\nMe: Yep, 100% rolled out!' \
+  --dialogue $'Sarah: Did the launch go live?\nMe: Yep, 100% rolled out!' \
   -o chat.png
+
+# Mode 2 batch rendering from a JSON manifest
+SNIPCHAT_API_KEY=sc_live_... node cli/snipchat.mjs render-batch \
+  --input launch-batch.json \
+  --out launch-png --json > launch-results.json
 ```
 
 ---
 
-## Available MCP Tools
+## Available MCP Tools (6)
 
 | Tool | Auth | Purpose |
 | --- | --- | --- |
-| `list_platforms` | None | Return all 19 supported platforms, free/Pro status, and platform-specific message types & settings. |
-| `create_chat_link` *(default)* | None | Lowest-cost default mode: turn a dialogue script or structured JSON into a 7-day editable Snip.Chat link (plus stateless `#agent=` fallback) for instant browser inspection & 2× HD export. |
-| `render_chat_image` | Optional `Bearer sc_live_...` | Render a high-resolution PNG headlessly and return both the image and an `editUrl` for optional human tweaks. |
+| `list_platforms` | None | Return all 19 supported platforms (filterable by `category`, `supportsFile`, `supportsGroupChat`), all 13 UI languages, and all 13 native file-card platforms. |
+| `list_templates` | None | Browse all 23 curated scenario templates covering all 19 platforms (including WA/iMessage/TG group chats, quoted replies, typing indicators, reactions, and AI/B2B demos). Pass any `id` as `templateId`. |
+| `get_chat_draft` | None | Read back an existing 7-day draft by `draftId` (`dr_...`) to inspect messages/settings and iterate on a conversation. |
+| `create_chat_link` *(default)* | None | Lowest-cost default mode: turn `dialogue`, structured `messages` (including native `type: "file"` cards on 13 platforms, `replyTo`, `showTypingIndicator`, `groupChat`, `reactions`), or a `templateId` + overrides into a 7-day editable link across all 13 UI languages (plus optional `video` export URL). |
+| `create_chat_video_link` | None | Create a 9:16 animated chat video link (`videoExportUrl`) that opens the browser-local MP4/WebM Video Export dialog pre-configured with `pacing` (`fast`/`normal`/`slow`), `showTyping`, and `sound`. |
+| `render_chat_image` | Required `Bearer sc_live_...` | Render a high-resolution PNG headlessly (Free: 10/mo at 2×; 7-Day Pass: 100/mo at 3×; Pro: 500/mo at 3×) and return both the image and an `editUrl` for optional human tweaks. |
 
 ---
 
 ## Supported Platforms (19)
 
-- **Free Tier (8 platforms — free 2× HD web export & Mode 1 links)**:
+- **Free Tier (8 platforms — free 3× HD web export & Mode 1 links)**:
   `whatsapp`, `telegram`, `wechat` *(red packets, transfers, voice transcripts, call records)*, `imessage`, `instagram`, `messenger`, `slack`, `discord`
 - **Pro / 7-Day Pass (11 platforms — preview & Mode 1 draft links work anytime; export/render unlocked with $2.99 7-Day Pass or Pro)**:
   `snapchat`, `tiktok`, `tinder`, `qq`, `line`, `x`, `chatgpt`, `claude`, `gemini`, `teams`, `linkedin`
